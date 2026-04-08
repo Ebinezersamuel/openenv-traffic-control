@@ -1,0 +1,19 @@
+name: TrafficIntersectionEnv
+description: "A simulated 4-way intersection for AI traffic light optimization with emergency vehicle prioritization. For OpenEnv benchmarking."
+version: 1.0.0
+tasks:
+  - id: easy
+    name: Light Control Easy
+    description: Light control with low traffic, few emergencies.
+  - id: medium
+    name: Light Control Medium
+    description: Higher traffic, emergencies more common.
+  - id: hard
+    name: Light Control Hard
+    description: Congested intersection, frequent emergencies.
+observation_model: TrafficObservation
+action_model: TrafficAction
+reward_model: TrafficReward
+author: Ebinezer Samuel
+tags: [openenv, rl, traffic, container, benchmark]
+license: MIT
