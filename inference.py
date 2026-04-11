@@ -9,7 +9,9 @@ HF_TOKEN = os.environ.get("HF_TOKEN")
 
 def to_py(obj):
     """Convert obs/arrays/objects to python native types for JSON logging."""
-    if hasattr(obj, "dict"):
+    if hasattr(obj, "model_dump"):         # Pydantic v2+
+        return obj.model_dump()
+    elif hasattr(obj, "dict"):             # Pydantic v1 fallback
         return obj.dict()
     elif hasattr(obj, "tolist"):
         return obj.tolist()
@@ -30,7 +32,6 @@ def main():
         while not done:
             action = 0  # Replace with agent(model_call(...)) for LLM agent
             obs, reward, done, _, info = env.step(action)
-            # For grader: track obs, actions, and emergency handling
             obs_py = to_py(obs)
             queues.append([obs_py['ns_queue'], obs_py['ew_queue'], obs_py['ns_emergency'], obs_py['ew_emergency']])
             actions.append(action)
